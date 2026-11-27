@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-navy: #101C2C;
+  --color-navy-950: #0A121D;
+  --color-navy-900: #101C2C;
+  --color-navy-800: #182940;
+  --color-navy-700: #243854;
+  --color-gold: #D99A35;
+  --color-gold-hover: #C28624;
+  --color-gold-light: #FBF4E7;
+  --color-concrete: #F3F4F5;
+  --color-charcoal: #242A30;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #242A30;
+    font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #D99A35;
+    color: #101C2C;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle architectural blueprint grid background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 28, 44, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 28, 44, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle hero cinematic motion */
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-motion {
+  animation: heroSlowZoom 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-motion {
+    animation: none;
+  }
+}
